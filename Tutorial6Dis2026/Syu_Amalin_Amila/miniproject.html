@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CGPA Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f6f9;
+      display: flex;
+      justify-content: center;
+      padding-top: 50px;
+    }
+    .card {
+      background: white;
+      padding: 25px 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+    button {
+      background-color: #0066cc;
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+    }
+    button:hover {
+      background-color: #004c99;
+    }
+    #result {
+      margin-top: 20px;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>CGPA Calculator</h2>
+    
+    <!-- 2. Calculate CGPA button calls a function using onclick -->
+    <button onclick="calculateCGPA()">Calculate CGPA</button>
+
+    <!-- Display area on the webpage -->
+    <div id="result"></div>
+  </div>
+
+  <script>
+    // 1. Store student course details as objects in an array (Totals: 15 credits, 54.90 grade points)
+    var studentName = "Aisyah";
+    var courses = [
+      { courseCode: "CSF3101", creditHours: 3, gradePoint: 4.00 },
+      { courseCode: "CSF3102", creditHours: 3, gradePoint: 3.67 },
+      { courseCode: "CSF3103", creditHours: 3, gradePoint: 3.33 },
+      { courseCode: "CSF3104", creditHours: 3, gradePoint: 3.67 },
+      { courseCode: "CSF3105", creditHours: 3, gradePoint: 3.63 }
+    ];
+
+    function calculateCGPA() {
+      var totalCreditHours = 0;
+      var totalGradePoints = 0;
+
+      // 3. Loop through the courses to calculate total credit hours and total grade points
+      for (var i = 0; i < courses.length; i++) {
+        totalCreditHours += courses[i].creditHours;
+        totalGradePoints += courses[i].creditHours * courses[i].gradePoint;
+      }
+
+      // 4. Calculate CGPA and determine academic status using if-else
+      var cgpa = totalGradePoints / totalCreditHours;
+      var status = "";
+
+      if (cgpa >= 3.00) {
+        status = "Good";
+      } else if (cgpa >= 2.00) {
+        status = "Pass";
+      } else {
+        status = "Probation";
+      }
+
+      // 5. Display results using toFixed(2)
+      document.getElementById("result").innerHTML =
+        "<strong>Student Name:</strong> " + studentName + "<br>" +
+        "<strong>Total Credit Hours:</strong> " + totalCreditHours + "<br>" +
+        "<strong>Total Grade Points:</strong> " + totalGradePoints.toFixed(2) + "<br>" +
+        "<strong>CGPA:</strong> " + cgpa.toFixed(2) + "<br>" +
+        "<strong>Academic Status:</strong> " + status;
+
+      // Bonus: Use confirm() to ask if the student wants to calculate again
+      setTimeout(function () {
+        var restart = confirm("Do you want to calculate again?");
+        if (restart) {
+          document.getElementById("result").innerHTML = "";
+        }
+      }, 300);
+    }
+  </script>
+
+</body>
+</html>
